@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Sales AI Notetaker",
+  "version": "1.0.0",
+  "description": "Captura e analisa suas calls de vendas automaticamente",
+  "permissions": [
+    "tabCapture",
+    "storage",
+    "tabs",
+    "activeTab",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "https://getrevai.com.br/*",
+    "https://www.getrevai.com.br/*",
+    "http://localhost:3000/*",
+    "http://localhost:3001/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://getrevai.com.br/*",
+        "https://www.getrevai.com.br/*",
+        "http://localhost:3000/*",
+        "http://localhost:3001/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

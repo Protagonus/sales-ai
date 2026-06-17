@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <div id="view-auth" class="view hidden">
+      <div class="logo">Sales AI</div>
+      <p class="subtitle">Conecte sua conta para começar</p>
+      <button id="btn-connect" class="btn btn-primary">Conectar conta</button>
+    </div>
+
+    <div id="view-idle" class="view hidden">
+      <div class="header">
+        <span class="logo-sm">Sales AI</span>
+        <span id="user-name" class="user-name"></span>
+      </div>
+      <div id="meet-indicator" class="meet-indicator hidden">
+        <span class="dot dot-green"></span>
+        <span>Google Meet detectado</span>
+      </div>
+      <div id="no-meet-indicator" class="meet-indicator">
+        <span class="dot dot-gray"></span>
+        <span>Nenhuma call ativa</span>
+      </div>
+      <select id="call-type" class="select">
+        <option value="SDR">SDR</option>
+        <option value="Closer">Closer</option>
+        <option value="CS">CS</option>
+        <option value="Renovação">Renovação</option>
+      </select>
+      <button id="btn-start" class="btn btn-primary">
+        ● Iniciar gravação
+      </button>
+      <button id="btn-reset" class="btn-reset">↺ Resetar estado</button>
+    </div>
+
+    <div id="view-recording" class="view hidden">
+      <div class="header">
+        <span class="logo-sm">Sales AI</span>
+        <span class="recording-badge">● REC</span>
+      </div>
+      <div class="timer" id="timer">00:00</div>
+      <p class="hint">Gravando a call...</p>
+      <button id="btn-stop" class="btn btn-danger">
+        ■ Parar e analisar
+      </button>
+    </div>
+
+    <div id="view-processing" class="view hidden">
+      <div class="logo">Sales AI</div>
+      <div class="spinner"></div>
+      <p id="processing-label" class="processing-label">Enviando áudio...</p>
+      <p class="hint">A análise abrirá automaticamente</p>
+    </div>
+
+    <div id="view-error" class="view hidden">
+      <div class="logo">Sales AI</div>
+      <p class="error-msg" id="error-msg"></p>
+      <button id="btn-retry" class="btn btn-secondary">Tentar novamente</button>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

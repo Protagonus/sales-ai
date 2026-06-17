@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment (NUNCA subir isso pro GitHub)
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+
+# TypeScript build info
+tsconfig.tsbuildinfo
+
+# Next.js env types (auto-gerado)
+next-env.d.ts
+
+# Claude Code (configurações locais)
+.claude/settings.local.json
+
+# Logs
+*.log
